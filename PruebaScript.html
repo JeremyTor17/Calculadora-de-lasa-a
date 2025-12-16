@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Lasaña</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d84315;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: #d84315;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bf360c;
+        }
+
+        .results {
+            margin-top: 20px;
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h1>Calculadora de Lasaña</h1>
+
+    <label for="layers">Número de capas:</label>
+    <input type="number" id="layers" placeholder="Ej: 4">
+
+    <label for="minutes">Minutos en el horno:</label>
+    <input type="number" id="minutes" placeholder="Ej: 15">
+
+    <button onclick="calculate()">Calcular tiempo</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="results" id="results" style="display:none;"></div>
+</div>
+
+<script>
+    const TIEMPO_COCCION = 40;
+
+    function calculate() {
+        const layers = Number(document.getElementById("layers").value);
+        const minutes = Number(document.getElementById("minutes").value);
+        const error = document.getElementById("error");
+        const results = document.getElementById("results");
+
+        error.textContent = "";
+        results.style.display = "none";
+
+        if (layers < 0 || minutes < 0 || isNaN(layers) || isNaN(minutes)) {
+            error.textContent = "Por favor ingresa valores válidos y no negativos.";
+            return;
+        }
+
+        const tiempoPreparacion = layers * 2;
+        const tiempoRestante = TIEMPO_COCCION - minutes;
+        const tiempoTotal = tiempoPreparacion + minutes;
+
+        results.style.display = "block";
+        results.innerHTML = `
+            <p>⏳ <strong>Tiempo restante en el horno:</strong> ${tiempoRestante > 0 ? tiempoRestante : 0} minutos</p>
+            <p>🍅 <strong>Tiempo total de preparación:</strong> ${tiempoPreparacion} minutos</p>
+            <p>👨‍🍳 <strong>Tiempo total de trabajo:</strong> ${tiempoTotal} minutos</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
